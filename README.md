@@ -13,7 +13,7 @@ ISIL - Evaluación Integral de Programación Avanzada de Base de Datos · Micros
 | 2 | `nombre y correo` | `@usuario2` | **Actividad 2** --Nombre de la actividad--   | `...` |
 | 3 | `nombre y correo` | `@usuario3` | **Actividad 3** --Nombre de la actividad--   | `...` |
 | 4 | María Fernanda León Catalán - `75443768@mail.isil.pe` | `@serennnn4` | **Actividad 4** --Restauración: Simulación y restauración final--   | `...` |
-| 5 | `nombre y correo` | `@usuario5` | **Actividad 5** --Nombre de la actividad--   | `...` |
+| 5 | Luigui Alva Sánchez - `48584750@mail.isil.pe` | `@onzo95` | **Actividad 5** --Realización del Repositorio (README.md)--   | `...` |
 
 ## Descripción:
 
