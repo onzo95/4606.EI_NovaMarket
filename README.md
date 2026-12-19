@@ -24,6 +24,11 @@ ISIL - Evaluación Integral de Programación Avanzada de Base de Datos · Micros
 
 
 ## 🛠️ Desarrollo por Actividades:
+**Base de Datos:** Este script recrea desde cero la base de datos PA4_NovaMarket en SQL Server para las prácticas de la PA4: primero elimina la base si ya existe (forzando SINGLE_USER con rollback inmediato) y la crea nuevamente; luego define las tablas maestras (Categoria, Proveedor, Producto, Cliente, Empleado) y operativas (Pedido, DetallePedido, Pago) con sus claves primarias, foráneas, unicidad, valores por defecto y validaciones CHECK; a continuación carga datos de prueba (6 categorías, 5 proveedores, 25 productos, 20 clientes, 7 empleados, 45 pedidos de enero a noviembre de 2026, sus líneas de detalle y pagos parciales o totales); y finalmente ejecuta tres consultas de verificación para comprobar el conteo de filas por tabla, el total/pagado/saldo de cada pedido y el estado de stock de los productos.
+
+**Actividad 1:** Realiza un diagnóstico integral de solo lectura y evaluación de riesgos sobre la base de datos PA4_NovaMarket antes de diseñar la estrategia de copias de seguridad, sin modificar datos ni objetos: revisa el estado y modelo de recuperación de la base, sus archivos físicos y tamaños, el volumen de filas por tabla, las restricciones de integridad, los objetos programados del servidor (triggers, funciones, vistas, procedimientos), los usuarios y roles usr_%, los elementos criptográficos (claves simétricas y certificados que deben respaldarse aparte), el movimiento mensual de pedidos y pagos, el monto financiero expuesto (total vendido vs. total cobrado) y el historial de respaldos registrados en msdb.
+
+
 
 
 ## 💡 Solución propuesta:
