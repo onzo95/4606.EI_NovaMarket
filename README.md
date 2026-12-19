@@ -253,24 +253,33 @@ Se eligió el valor `1.00` y no `0.00` porque el modelo físico de `PA4_NovaMark
 
 Para comprobar dicha recuperación, se trabajó el siguiente procedimiento:
 
-1. **Línea base previa al incidente:** Se documentó el estado operativo (`ONLINE`), el modo de recuperación (`FULL`), el conteo de filas de las 8 tablas, las métricas económicas de control (`TotalVendido` y `TotalCobrado`), una muestra de productos y los valores resumen (`COUNT`, `MIN`, `MAX`, `AVG`) de `PrecioLista`.
-      <img width="2320" height="1274" alt="image" src="https://github.com/user-attachments/assets/b077341a-1e46-4242-9e61-07f0c361901d" />
-    Etapa inicial, estado general, conteo de filas y las métricas financieras.
-   
-    <img width="2312" height="1188" alt="image" src="https://github.com/user-attachments/assets/42f37a33-881d-4bc3-bcc2-eaabdc388ae6" />
-    Muestra de Control y el promedio mínimo de PrecioLista.
-    
-2. **Simulación y evidencia del daño:** Se ejecutó el `UPDATE` sin `WHERE` y se consultó nuevamente `dbo.Producto` para demostrar que todos los precios quedaron alterados a `1.00`.
+A. **Línea base previa al incidente:** Se documentó el estado operativo (`ONLINE`), el modo de recuperación (`FULL`), el conteo de filas de las 8 tablas, las métricas económicas de control (`TotalVendido` y `TotalCobrado`), una muestra de productos y los valores resumen (`COUNT`, `MIN`, `MAX`, `AVG`) de `PrecioLista`.
 
-3. **Restauración de la cadena de respaldos (Sesión 15):** Desde la base `master`, se colocó `PA4_NovaMarket` en modo `SINGLE_USER WITH ROLLBACK IMMEDIATE` para cerrar conexiones activas y evitar bloqueos durante la recuperación. A continuación, se aplicaron en orden estricto los tres respaldos generados en la Actividad 2, utilizando `CHECKSUM` para validar la integridad física de cada archivo:
+   <img width="2320" height="1274" alt="image" src="https://github.com/user-attachments/assets/b077341a-1e46-4242-9e61-07f0c361901d" />
+
+   *Etapa inicial: estado general, conteo de filas por tabla y métricas financieras.*
+
+   <img width="2312" height="1188" alt="image" src="https://github.com/user-attachments/assets/42f37a33-881d-4bc3-bcc2-eaabdc388ae6" />
+
+   *Muestra de control de productos y resumen (`COUNT`, `MIN`, `MAX`, `AVG`) de `PrecioLista`.*
+
+    
+B. **Simulación y evidencia del daño:** Se ejecutó el `UPDATE` sin `WHERE` y se consultó nuevamente `dbo.Producto` para demostrar que todos los precios quedaron alterados a `1.00`.
+
+<img width="2307" height="1230" alt="image" src="https://github.com/user-attachments/assets/1beaef9e-9fea-4ce3-b91c-9cc5b3356adb" />
+
+C. **Restauración de la cadena de respaldos (Sesión 15):** Desde la base `master`, se colocó `PA4_NovaMarket` en modo `SINGLE_USER WITH ROLLBACK IMMEDIATE` para cerrar conexiones activas y evitar bloqueos durante la recuperación. A continuación, se aplicaron en orden estricto los tres respaldos generados en la Actividad 2, utilizando `CHECKSUM` para validar la integridad física de cada archivo:
    - `NovaMarket_FULL.bak` con `NORECOVERY, REPLACE`, para restaurar la copia base sobrescribiendo la base afectada y dejarla preparada para los respaldos siguientes.
    - `NovaMarket_DIFF.bak` con `NORECOVERY`, para incorporar los cambios posteriores al respaldo completo sin poner todavía en línea la base de datos.
    - `NovaMarket_LOG.trn` con `RECOVERY`, para aplicar el registro de transacciones y restablecer el estado `ONLINE`.
    - Finalmente, se devolvió el acceso normal mediante `MULTI_USER`.
-   
-4. **Verificación posterior:** Se volvieron a ejecutar las mismas consultas de la línea base para contrastar los resultados, comprobando que los conteos por tabla, `TotalVendido`, `TotalCobrado` y los precios reales de `dbo.Producto` regresaron exactamente a su estado original. Adicionalmente, se consultó `msdb.dbo.restorehistory` como evidencia del servidor de que los tres respaldos (`FULL`, `DIFF` y `LOG`) fueron aplicados correctamente.
+     
+   <img width="2305" height="1176" alt="image" src="https://github.com/user-attachments/assets/d0eaf478-82f3-401e-8f6d-d1f19563fe50" />
+
+D. **Verificación posterior:** Se volvieron a ejecutar las mismas consultas de la línea base para contrastar los resultados, comprobando que los conteos por tabla, `TotalVendido`, `TotalCobrado` y los precios reales de `dbo.Producto` regresaron exactamente a su estado original. Adicionalmente, se consultó `msdb.dbo.restorehistory` como evidencia del servidor de que los tres respaldos (`FULL`, `DIFF` y `LOG`) fueron aplicados correctamente.
 
 Aunque el modo de recuperación `FULL` también habilita la **restauración punto en el tiempo (*Point-in-Time Restore*, Sesión 15)** mediante un respaldo de cola (*tail-log*), en esta prueba controlada no existían transacciones válidas posteriores a `NovaMarket_LOG.trn`. Por esta razón, restaurar directamente la cadena limpia `FULL → DIFF → LOG` constituyó la alternativa más precisa y pertinente, ya que revierte por completo el error simulado y valida el funcionamiento conjunto de la estrategia definida en la Actividad 2.
+    <img width="2305" height="1176" alt="image" src="https://github.com/user-attachments/assets/bb3b974d-47f8-4272-8286-2676061db786" />
 
 ---
 
