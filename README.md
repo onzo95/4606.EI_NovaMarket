@@ -303,4 +303,4 @@ Ejecutar los scripts en SSMS, en este orden, con autenticación de Windows sobre
 
 ## 📽 Video de exposición
 
-Video público de YouTube: https://youtu.be/kfltk587WuA
+Video público de YouTube: https://youtu.be/LGwOreJ3QVA
