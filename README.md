@@ -259,7 +259,7 @@ A. **Línea base previa al incidente:** Se documentó el estado operativo (`ONLI
 
    *Etapa inicial: estado general, conteo de filas por tabla y métricas financieras.*
 
-   <img width="2312" height="1188" alt="image" src="https://github.com/user-attachments/assets/42f37a33-881d-4bc3-bcc2-eaabdc388ae6" />
+   <img width="2314" height="1197" alt="image" src="https://github.com/user-attachments/assets/c2261c8c-82bc-409b-b082-de681c92946f" />
 
    *Muestra de control de productos y resumen (`COUNT`, `MIN`, `MAX`, `AVG`) de `PrecioLista`.*
 
@@ -279,7 +279,8 @@ C. **Restauración de la cadena de respaldos (Sesión 15):** Desde la base `mast
 D. **Verificación posterior:** Se volvieron a ejecutar las mismas consultas de la línea base para contrastar los resultados, comprobando que los conteos por tabla, `TotalVendido`, `TotalCobrado` y los precios reales de `dbo.Producto` regresaron exactamente a su estado original. Adicionalmente, se consultó `msdb.dbo.restorehistory` como evidencia del servidor de que los tres respaldos (`FULL`, `DIFF` y `LOG`) fueron aplicados correctamente.
 
 Aunque el modo de recuperación `FULL` también habilita la **restauración punto en el tiempo (*Point-in-Time Restore*, Sesión 15)** mediante un respaldo de cola (*tail-log*), en esta prueba controlada no existían transacciones válidas posteriores a `NovaMarket_LOG.trn`. Por esta razón, restaurar directamente la cadena limpia `FULL → DIFF → LOG` constituyó la alternativa más precisa y pertinente, ya que revierte por completo el error simulado y valida el funcionamiento conjunto de la estrategia definida en la Actividad 2.
-    <img width="2305" height="1176" alt="image" src="https://github.com/user-attachments/assets/bb3b974d-47f8-4272-8286-2676061db786" />
+   <img width="2305" height="1176" alt="image" src="https://github.com/user-attachments/assets/28c3cab1-f628-4002-b275-25b2ee209a75" />
+
 
 ---
 
