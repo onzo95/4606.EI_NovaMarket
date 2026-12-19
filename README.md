@@ -33,6 +33,12 @@ ISIL - Evaluación Integral de Programación Avanzada de Base de Datos · Micros
 
 
 ## 📸 Evidencias:
+Actividad 1: Diagnóstico integral y riesgos.
+Consultas de diagnóstico: Describen la base, sus datos, sus
+objetos y su seguridad antes de diseñar la estrategia de copias
+de seguridad. No modifican nada.
+
+
 
 
 ## 🎯 Conclusiones:
