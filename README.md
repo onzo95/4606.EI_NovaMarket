@@ -38,7 +38,33 @@ Consultas de diagnóstico: Describen la base, sus datos, sus
 objetos y su seguridad antes de diseñar la estrategia de copias
 de seguridad. No modifican nada.
 
+<p align="left">
+  <img src="Captura de pantalla (64).png" alt="Consulta1" width="1038" height="1268">
+</p>
 
+<p align="left">
+  <img src="Captura de pantalla (66).png" alt="Consulta2-3" width="1038" height="1268">
+</p>
+
+<p align="left">
+  <img src="Captura de pantalla (67).png" alt="Consulta4-5" width="1038" height="1268">
+</p>
+
+<p align="left">
+  <img src="Captura de pantalla (68).png" alt="Consulta6-7" width="1038" height="1268">
+</p>
+
+<p align="left">
+  <img src="consultas.png" alt="Consulta8-9-10" width="900" height="1150">
+</p>
+
+<p align="left">
+  <img src="Captura de pantalla (69).png" alt="Consulta8-resultado" width="800" height="1050">
+</p>
+
+<p align="left">
+  <img src="Captura de pantalla (71).png" alt="Consulta8,9,10-resultado" width="800" height="1050">
+</p>
 
 
 ## 🎯 Conclusiones:
