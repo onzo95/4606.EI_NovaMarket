@@ -155,15 +155,15 @@ flowchart TB
 
 Consultas 1 a 4: datos generales de la base, archivos físicos, tablas con su cantidad de filas y restricciones de integridad.
 
-<p align="left"><img src="01_actividad1_consultas1a4.png" alt="Consultas 1 a 4" width="900"></p>
+<p align="left"><img src="https://github.com/user-attachments/assets/be671860-a708-4290-932a-99ca7685bce3" alt="Consultas 1 a 4" width="900"></p>
 
 Consultas 4 a 7: restricciones, objetos programados (triggers y funciones), usuarios con sus roles y claves y certificados.
 
-<p align="left"><img src="01_actividad1_consultas4a7.png" alt="Consultas 4 a 7" width="900"></p>
+<p align="left"><img src="https://github.com/user-attachments/assets/ef2f6f36-99d7-4188-85f1-d1a79aaf5b2c" alt="Consultas 4 a 7" width="900"></p>
 
 Consultas 7 a 10: claves y certificados, movimiento mensual de pedidos y pagos, total vendido y cobrado, y copias de seguridad registradas. Antes de aplicar la estrategia, la base no tiene ningún backup (`NULL` en la consulta 10).
 
-<p align="left"><img src="01_actividad1_consultas7a10.png" alt="Consultas 7 a 10" width="900"></p>
+<p align="left"><img src="https://github.com/user-attachments/assets/cb8f9c02-c905-4e06-af38-74a7fd559cfc" alt="Consultas 7 a 10" width="900"></p>
 
 ---
 
@@ -183,15 +183,15 @@ Todas las copias usan `CHECKSUM` para verificar las páginas durante la copia y 
 
 Copia completa: SQL Server procesa las páginas de datos y del log y confirma el `BACKUP DATABASE`.
 
-<p align="left"><img src="02_actividad2_backup_completo.png" alt="Copia de seguridad completa" width="900"></p>
+<p align="left"><img src="https://github.com/user-attachments/assets/cac0414b-e126-4087-97cc-6635bba6164f" alt="Copia de seguridad completa" width="900"></p>
 
 Copia del log y verificación: el `BACKUP LOG` termina correctamente y `RESTORE VERIFYONLY` confirma que los tres archivos de respaldo son válidos.
 
-<p align="left"><img src="02_actividad2_log_y_verificacion.png" alt="Backup del log y RESTORE VERIFYONLY" width="900"></p>
+<p align="left"><img src="https://github.com/user-attachments/assets/a1768644-5e81-4409-a8c4-6757b09c4be6" alt="Backup del log y RESTORE VERIFYONLY" width="900"></p>
 
 Registro en `msdb`: las tres copias (completa, diferencial y de log) quedan registradas con su fecha, tamaño y archivo en `C:\Backups`.
 
-<p align="left"><img src="02_actividad2_backups_msdb.png" alt="Copias registradas en msdb" width="900"></p>
+<p align="left"><img src="https://github.com/user-attachments/assets/4119c4dc-2f07-4b78-8b95-e45e415f67f9" alt="Copias registradas en msdb" width="900"></p>
 
 ---
 
@@ -233,11 +233,11 @@ Script: `03_actividad3_modo_recuperacion.sql`.
 
 **Estado ANTES del cambio**
 
-<p align="left"><img src="03_actividad3_antes.png" alt="Estado antes del cambio" width="900"></p>
+<p align="left"><img src="https://github.com/user-attachments/assets/d9067f5b-7712-4b89-8bb0-2856cc4198c2" alt="Estado antes del cambio" width="900"></p>
 
 **Estado DESPUÉS del cambio**
 
-<p align="left"><img src="03_actividad3_despues.png" alt="Estado después del cambio" width="900"></p>
+<p align="left"><img src="https://github.com/user-attachments/assets/a55170d6-fe9f-4436-8038-0ffbc70d5fee" alt="Estado después del cambio" width="900"></p>
 
 ---
 
