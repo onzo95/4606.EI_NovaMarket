@@ -300,9 +300,9 @@ Ejecutar los scripts en SSMS, en este orden, con autenticación de Windows sobre
 
 ## 🎯 Conclusiones:
 
-Con el modo `FULL` y los respaldos `FULL → DIFF → LOG`, logramos proteger los datos clave de `PA4_NovaMarket`. Las restricciones, triggers y roles ayudan a evitar errores en el día a día, pero frente a un fallo masivo como el `UPDATE` sin `WHERE`, solo las copias de seguridad permiten recuperar la información.
+El proyecto permitió resolver la principal debilidad de NovaMarket, la cual era operar con una base de datos crítica sin respaldos ni plan de recuperación. A partir del diagnóstico inicial, el modo `FULL` y una estrategia que combina copias completas, diferenciales y de log, la empresa ahora puede proteger sus ventas, pagos y stock frente a errores humanos y fallos del sistema.
 
-La restauración funcionó bien y quedó registrada en `msdb.dbo.restorehistory`, confirmando que todo el proceso se puede repetir sin perder datos. En un entorno real de producción, habría que sumar backups seguidos del log, guardar las copias fuera del servidor y respaldar aparte las claves, certificados y logins de `master`.
+Además, probar la restauración en la práctica confirmó que el plan sí funciona y permite recuperar la información sin pérdidas. Para llevarlo a un entorno real, solo habría que automatizar los backups del log, guardar las copias fuera del servidor y respaldar aparte las claves, certificados y logins de `master`.
 
 
 ## 📽 Video de exposición
