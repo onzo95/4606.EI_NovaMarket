@@ -76,3 +76,5 @@ de seguridad. No modifican nada.
 
 
 ## 📽 Video de exposición
+
+Video de exposición en YouTube: https://youtu.be/kfltk587WuA
