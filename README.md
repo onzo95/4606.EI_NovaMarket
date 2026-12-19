@@ -300,6 +300,10 @@ Ejecutar los scripts en SSMS, en este orden, con autenticación de Windows sobre
 
 ## 🎯 Conclusiones:
 
+La combinación del modo de recuperación `FULL` y la cadena de respaldos `FULL → DIFF → LOG` garantiza la continuidad operativa de `PA4_NovaMarket`. Mientras las restricciones, triggers y roles reducen errores, solo las copias de seguridad permiten revertir un daño masivo como el `UPDATE` sin `WHERE` simulado.
+
+La restauración ejecutada y el registro en `msdb.dbo.restorehistory` confirman que la estrategia recupera los datos de forma íntegra y reproducible. En producción, deberá complementarse programando backups frecuentes del log, guardando las copias fuera del servidor y respaldando aparte claves, certificados y logins de `master`.
+
 
 ## 📽 Video de exposición
 
